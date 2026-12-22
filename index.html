@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercedes Rodríguez Loeb — Portfolio Creativo</title>
+  <meta name="description" content="Portfolio creativo de Mercedes Rodríguez Loeb, Periodista y Comunicadora Audiovisual." />
+
+  <!-- Tipografías fieles al PDF: Anton (ultra condensada para titulares) y Plus Jakarta Sans (cuerpo limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slatePdf: '#263442',
+            slateWarm: '#3a332e',
+            cream: '#f5f2eb',
+            creamBody: '#e6e3dc',
+            lumenFire: '#ff6a00',
+            whoRed: '#c41e1e',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Reset editorial y fondos texturizados fieles al PDF */
+    html, body {
+      background-color: #263442;
+      color: #e6e3dc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Textura mate de papel / pizarra editorial en azul pizarra (#263442) */
+    .bg-slate-textured {
+      background-color: #263442;
+      background-image:
+        radial-gradient(rgba(245, 242, 235, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(0,0,0,0.08) 100%);
+      background-size: 28px 28px, 19px 19px, 100% 100%;
+      background-position: 0 0, 9px 11px, 0 0;
+    }
+
+    /* Textura mate marrón pizarra cálido (#3a332e) para El Papa y LUMEN */
+    .bg-warm-textured {
+      background-color: #3a332e;
+      background-image:
+        radial-gradient(rgba(245, 242, 235, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255,255,255,0.015) 0%, rgba(0,0,0,0.12) 100%);
+      background-size: 26px 26px, 17px 17px, 100% 100%;
+      background-position: 0 0, 7px 13px, 0 0;
+    }
+
+    /* Tipografía ultra condensada de alto impacto */
+    .display-title {
+      font-family: 'Anton', sans-serif;
+      color: #f5f2eb;
+      text-transform: uppercase;
+      line-height: 0.9;
+      letter-spacing: 0.005em;
+    }
+
+    /* Animaciones reveal suaves al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Esquinas rectas editoriales */
+    .editorial-box {
+      border: 1px solid rgba(245, 242, 235, 0.18);
+      border-radius: 1px;
+    }
+
+    /* Lightbox de cartelería */
+    #lightbox.open {
+      display: flex;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cream selection:text-slatePdf">
+
+  <!-- ==================== MENÚ SUPERIOR MINIMALISTA Y FIJO ==================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-[#263442]/92 backdrop-blur-sm border-b border-cream/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-12 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-cream/85">
+      <a href="#portada" class="font-semibold text-cream hover:opacity-75 transition-opacity">
+        Mercedes Rodríguez
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="#sobre-mi" class="hover:text-cream transition-colors">Sobre mí</a>
+        <a href="#introduccion" class="hover:text-cream transition-colors">Introducción</a>
+        <a href="#periodismo" class="hover:text-cream transition-colors">01 Periodismo</a>
+        <a href="#eventos" class="hover:text-cream transition-colors">02 Eventos</a>
+        <a href="#rrss" class="hover:text-cream transition-colors">03 RRSS</a>
+        <a href="#carteleria" class="hover:text-cream transition-colors">04 Cartelería</a>
+      </nav>
+      <a href="#gracias" class="md:hidden text-cream/80 hover:text-cream">Contacto</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. PORTADA ==================== -->
+  <section id="portada" class="bg-slate-textured min-h-screen flex flex-col justify-between pt-28 pb-12 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto w-full flex-1 flex flex-col justify-center">
+      <!-- Destellos sutiles dibujados a mano como en el PDF -->
+      <div class="reveal mb-8 flex items-center justify-between">
+        <span class="text-xs uppercase tracking-[0.25em] text-cream/65">Portfolio Editorial</span>
+        <svg class="w-10 h-10 sm:w-14 sm:h-14 text-cream" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M40 6 C42 29, 51 38, 74 40 C51 42, 42 51, 40 74 C38 51, 29 42, 6 40 C29 38, 38 29, 40 6Z" />
+        </svg>
+      </div>
+
+      <h1 class="reveal display-title text-[clamp(4.4rem,13vw,12rem)] leading-[0.86]">
+        PORTFOLIO<br />CREATIVO
+      </h1>
+
+      <div class="reveal mt-10 pt-6 border-t border-cream/25 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <p class="text-xl sm:text-3xl font-medium text-cream tracking-tight">Mercedes Rodríguez</p>
+        <p class="text-base sm:text-xl font-light text-creamBody/85">Periodista y Comunicadora Audiovisual</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto w-full pt-8 flex justify-between items-center text-[11px] uppercase tracking-[0.2em] text-cream/55">
+      <span>01 / 14</span>
+      <a href="#sobre-mi" class="hover:text-cream transition-colors">Deslizar ↓</a>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SOBRE MÍ ==================== -->
+  <section id="sobre-mi" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-5 reveal">
+        <h2 class="display-title text-[clamp(3.6rem,8vw,6.8rem)]">SOBRE MI</h2>
+        <div class="mt-6 w-16 h-[2px] bg-cream"></div>
+        <p class="mt-6 text-xs uppercase tracking-[0.22em] text-cream/60">
+          Madrid · Periodismo &amp; Comunicación
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 reveal space-y-6 text-base sm:text-lg font-light leading-relaxed text-creamBody">
+        <p>
+          Soy Mercedes Rodríguez Loeb, periodista y comunicadora audiovisual. Estudié esta carrera por vocación al Periodismo, pero con el tiempo descubrí algo mucho más importante: podía poner mis dones al servicio de Dios y de la Iglesia.
+        </p>
+        <p>
+          Lo que más me gusta es escribir y, para serte sincera, se me da bastante bien. He trabajado en <strong class="font-semibold text-cream uppercase">EL MUNDO</strong> y actualmente soy redactora especializada en Tecnología en la revista <strong class="font-semibold text-cream uppercase">COMPUTING</strong>, parte de <strong class="font-semibold text-cream uppercase">BUSINESS PUBLICATIONS SPAIN</strong>.
+        </p>
+        <p>
+          Desde 2025 compagino este trabajo con ser la Directora de Comunicación de la <strong class="font-semibold text-cream uppercase">DELEGACIÓN DE JÓVENES DE LA ARCHIDIÓCESIS DE MADRID</strong>. En este puesto coordino y gestiono toda la comunicación interna y externa junto con mi equipo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. INTRODUCCIÓN ==================== -->
+  <section id="introduccion" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal flex items-start justify-between gap-6 mb-10">
+        <h2 class="display-title text-[clamp(3.8rem,11vw,9.5rem)] w-full">INTRODUCCIÓN</h2>
+        <svg class="hidden sm:block w-16 h-16 text-cream shrink-0 mt-2" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M40 6 C42 29, 51 38, 74 40 C51 42, 42 51, 40 74 C38 51, 29 42, 6 40 C29 38, 38 29, 40 6Z" />
+        </svg>
+      </div>
+
+      <div class="reveal grid lg:grid-cols-12 gap-10 pb-14 border-b border-cream/25 text-base sm:text-lg font-light leading-relaxed text-creamBody">
+        <p class="lg:col-span-6">
+          Cuando me preguntan quién soy, la respuesta la tengo clara: Soy, por un lado, hija de mis padres con todo lo que he heredado de ellos. Por otro, hija de Dios, con todos los dones y talentos que me ha regalado.
+        </p>
+        <p class="lg:col-span-6">
+          ¿Cómo es un buen comunicador? Las capacidades y aptitudes se pueden adquirir. La característica de un buen comunicador es que sea capaz de transmitir siempre los mensajes con <strong class="font-semibold text-cream">verdad, bondad y belleza</strong>. En este orden.
+        </p>
+      </div>
+
+      <!-- Índice editorial vertical con barras finas fiel al PDF -->
+      <div class="reveal mt-12 grid sm:grid-cols-2 gap-x-16 gap-y-6">
+        <a href="#periodismo" class="group flex items-center gap-5 py-3 border-b border-cream/20 hover:border-cream transition-colors">
+          <span class="display-title text-3xl sm:text-4xl text-cream">01</span>
+          <span class="w-[1px] h-8 bg-cream/60"></span>
+          <span class="text-sm sm:text-base font-medium uppercase tracking-[0.14em] text-creamBody group-hover:text-cream transition-colors">MI VENA PERIODÍSTICA</span>
+        </a>
+        <a href="#eventos" class="group flex items-center gap-5 py-3 border-b border-cream/20 hover:border-cream transition-colors">
+          <span class="display-title text-3xl sm:text-4xl text-cream">02</span>
+          <span class="w-[1px] h-8 bg-cream/60"></span>
+          <span class="text-sm sm:text-base font-medium uppercase tracking-[0.14em] text-creamBody group-hover:text-cream transition-colors">DISEÑO DE EVENTOS</span>
+        </a>
+        <a href="#rrss" class="group flex items-center gap-5 py-3 border-b border-cream/20 hover:border-cream transition-colors">
+          <span class="display-title text-3xl sm:text-4xl text-cream">03</span>
+          <span class="w-[1px] h-8 bg-cream/60"></span>
+          <span class="text-sm sm:text-base font-medium uppercase tracking-[0.14em] text-creamBody group-hover:text-cream transition-colors">GESTIÓN DE RRSS</span>
+        </a>
+        <a href="#carteleria" class="group flex items-center gap-5 py-3 border-b border-cream/20 hover:border-cream transition-colors">
+          <span class="display-title text-3xl sm:text-4xl text-cream">04</span>
+          <span class="w-[1px] h-8 bg-cream/60"></span>
+          <span class="text-sm sm:text-base font-medium uppercase tracking-[0.14em] text-creamBody group-hover:text-cream transition-colors">CARTELERÍA</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. MI PASIÓN / LA VENA PERIODÍSTICA ==================== -->
+  <section id="periodismo" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal grid lg:grid-cols-12 gap-10 items-end mb-14">
+        <div class="lg:col-span-7">
+          <p class="text-xs uppercase tracking-[0.25em] text-cream/65 mb-2">01 | Mi Pasión</p>
+          <h2 class="display-title text-[clamp(3.2rem,7.5vw,6.4rem)]">LA VENA PERIODÍSTICA</h2>
+        </div>
+        <div class="lg:col-span-5 text-sm sm:text-base font-light leading-relaxed text-creamBody space-y-3">
+          <p>
+            Me encanta escribir. Pienso escribiendo. Rezo, en muchas ocasiones, redactando. Todas las cuestiones de calado o que quiero transmitir desde el corazón, primero las pongo en negro sobre blanco.
+          </p>
+          <p>Se me da bien. Tengo el lujo de trabajar de lo que me gusta.</p>
+        </div>
+      </div>
+
+      <!-- Maquetación de revista / periódico con 3 bloques -->
+      <div class="reveal grid md:grid-cols-3 gap-6">
+        <!-- EL MUNDO -->
+        <article class="bg-[#e8e4da] text-[#1c1c1c] p-6 sm:p-7 flex flex-col justify-between min-h-[340px]">
+          <div class="border-b-2 border-[#1c1c1c] pb-2 flex justify-between items-baseline">
+            <span class="text-xs font-bold uppercase tracking-widest">GRANMADRID</span>
+            <span class="text-[10px] font-semibold uppercase tracking-widest">EL MUNDO</span>
+          </div>
+          <div class="my-8">
+            <p class="text-[10px] uppercase tracking-widest font-semibold text-[#555] mb-2">Concierto en el Palacio de Vistalegre</p>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-[#111]">
+              «Nadie pensó que Hakuna sería tan grande»
+            </h3>
+            <p class="mt-4 text-xs leading-relaxed text-[#333]">
+              La banda de música religiosa presenta su disco ante una masa joven que resalta entre los focos de la actualidad cultural madrileña.
+            </p>
+          </div>
+          <div class="border-t border-[#1c1c1c]/30 pt-3 text-[10px] uppercase tracking-widest font-semibold">
+            Reportaje · Prensa Nacional
+          </div>
+        </article>
+
+        <!-- ARCHIMADRID -->
+        <article class="bg-[#1b242d] text-cream editorial-box p-6 sm:p-7 flex flex-col justify-between min-h-[340px]">
+          <div class="border-b border-cream/25 pb-2 flex justify-between items-baseline">
+            <span class="text-xs font-semibold uppercase tracking-widest">ARCHIMADRID</span>
+            <span class="text-[10px] uppercase tracking-widest text-cream/65">Crónica</span>
+          </div>
+          <div class="my-8">
+            <h3 class="display-title text-4xl sm:text-5xl leading-[0.95]">
+              CATEDRAL DE LA ALMUDENA
+            </h3>
+            <p class="mt-4 text-sm font-light leading-relaxed text-creamBody">
+              Cobertura informativa y crónicas de la vida diocesana, encuentros con el Cardenal y testimonios de miles de jóvenes en Madrid.
+            </p>
+          </div>
+          <div class="border-t border-cream/20 pt-3 text-[10px] uppercase tracking-widest text-cream/70">
+            Archidiócesis de Madrid
+          </div>
+        </article>
+
+        <!-- COMPUTING -->
+        <article class="bg-[#1a1310] text-cream editorial-box p-6 sm:p-7 flex flex-col justify-between min-h-[340px] relative overflow-hidden">
+          <div class="absolute -bottom-16 -right-12 w-48 h-48 bg-[#ff6a00]/20 blur-3xl pointer-events-none"></div>
+          <div class="border-b border-cream/25 pb-2 flex justify-between items-baseline relative z-10">
+            <span class="text-xs font-semibold uppercase tracking-widest">COMPUTING</span>
+            <span class="text-[10px] uppercase tracking-widest text-cream/65">BPS</span>
+          </div>
+          <div class="my-8 relative z-10">
+            <p class="text-[10px] uppercase tracking-widest text-[#ff8f3f] font-semibold mb-2">Tecnología y Negocio</p>
+            <h3 class="display-title text-4xl sm:text-5xl leading-[0.95]">
+              LA NOCHE DEL CIO
+            </h3>
+            <p class="mt-4 text-sm font-light leading-relaxed text-creamBody">
+              Cuando la tecnología y el negocio hablan el mismo idioma. Artículos y mesas redondas sobre innovación e IA empresarial.
+            </p>
+          </div>
+          <div class="border-t border-cream/20 pt-3 text-[10px] uppercase tracking-widest text-cream/70 relative z-10">
+            Business Publications Spain
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. DISEÑO DE EVENTOS / ESPACIO DE COMUNIÓN ==================== -->
+  <section id="eventos" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <p class="text-xs uppercase tracking-[0.25em] text-cream/65 mb-2">02 | Diseño de Eventos</p>
+          <h2 class="display-title text-[clamp(3.2rem,8vw,6.8rem)]">
+            ESPACIO DE<br />COMUNIÓN
+          </h2>
+        </div>
+        <div class="lg:col-span-5 text-base sm:text-lg font-light leading-relaxed text-creamBody space-y-5">
+          <p>
+            Tanto en <strong class="font-semibold text-cream uppercase">BPS</strong> como en <strong class="font-semibold text-cream uppercase">JÓVENES MADRID</strong> he creado y participado en el diseño de muchos eventos.
+          </p>
+          <p>
+            En el sector tecnológico destaca la <strong class="font-semibold text-cream">Noche del CIO</strong> y los <strong class="font-semibold text-cream">Premios Computing</strong>. En el eclesial destaco el <strong class="font-semibold text-cream uppercase">WOW FEST</strong>, el <strong class="font-semibold text-cream uppercase">WHO FEST</strong> y, sobre todo, la <strong class="font-semibold text-cream uppercase">VIGILIA DEL PAPA CON LOS JÓVENES</strong> en la Plaza de Lima.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. WOW FEST ==================== -->
+  <section class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Estética tipográfica apilada fiel al PDF -->
+      <div class="lg:col-span-5 reveal bg-cream text-slatePdf p-8 sm:p-10">
+        <p class="text-[11px] font-bold uppercase tracking-[0.25em] mb-4">27 de Septiembre · Save the Date</p>
+        <div class="display-title text-[#263442] text-6xl sm:text-7xl leading-[0.85]">
+          WOW<br />
+          <span class="text-4xl sm:text-5xl block mt-2">QUE LA</span>
+          <span class="text-4xl sm:text-5xl block">ESPERANZA</span>
+          <span class="text-4xl sm:text-5xl block">MARQUE</span>
+          <span class="text-4xl sm:text-5xl block">EL RITMO</span>
+        </div>
+        <p class="mt-6 pt-4 border-t border-[#263442]/20 text-xs font-bold uppercase tracking-[0.2em]">
+          Walk on Wonder · +6.000 Jóvenes
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 reveal space-y-6">
+        <h2 class="display-title text-[clamp(3.2rem,7vw,5.8rem)]">WOW FEST</h2>
+        <p class="text-sm uppercase tracking-[0.22em] text-cream/75">Que la esperanza marque el ritmo</p>
+        <div class="text-base sm:text-lg font-light leading-relaxed text-creamBody space-y-4">
+          <p>
+            Con motivo del año jubilar de la Esperanza, creé y diseñé junto a mi equipo el <strong class="font-semibold text-cream">WOW FEST: Walk on Wonder</strong>. Reunimos a jóvenes y adolescentes de la Archidiócesis de Madrid, Getafe y Alcalá de Henares.
+          </p>
+          <p>
+            Participaron más de <strong class="font-semibold text-cream">6.000 jóvenes</strong>. Diseñé el escenario, la cartelería, las camisetas de los voluntarios y del staff. También cubrimos el evento en el Instagram de <strong class="font-semibold text-cream">@jovenes_madrid</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. WHO FEST ==================== -->
+  <section class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 reveal space-y-6 order-2 lg:order-1">
+        <h2 class="display-title text-[clamp(3.2rem,7vw,5.8rem)]">WHO FEST</h2>
+        <p class="text-sm uppercase tracking-[0.22em] text-whoRed font-semibold">La vida es vocación</p>
+        <div class="text-base sm:text-lg font-light leading-relaxed text-creamBody space-y-4">
+          <p>
+            Todos los años la Archidiócesis de Madrid celebra la <strong class="font-semibold text-cream">Jornada Mundial de Oración por las Vocaciones</strong>. Durante todo un fin de semana, los jóvenes acuden al Seminario Conciliar de Madrid a rezar en turnos de Vigilia.
+          </p>
+          <p>
+            En 2025 hicimos un evento previo: el <strong class="font-semibold text-cream">WHO FEST</strong>, partiendo de que, antes de saber cuál es tu vocación, debes conocer quién eres.
+          </p>
+        </div>
+      </div>
+
+      <!-- Cartel con acento rojo intenso #c41e1e fiel al PDF -->
+      <div class="lg:col-span-5 reveal order-1 lg:order-2 bg-[#c41e1e] text-cream p-8 sm:p-10">
+        <div class="flex justify-between text-[11px] font-bold uppercase tracking-[0.2em] mb-8 border-b border-cream/30 pb-3">
+          <span>09/05/2025</span>
+          <span>18:30H</span>
+        </div>
+        <div class="display-title text-7xl sm:text-8xl leading-[0.84] text-cream">
+          WHO<br />FEST
+        </div>
+        <p class="mt-8 pt-4 border-t border-cream/30 text-xs font-bold uppercase tracking-[0.22em]">
+          Seminario de Madrid · Jóvenes Madrid
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. EL PAPA (FONDO MARRÓN PIZARRA CÁLIDO #3a332e) ==================== -->
+  <section class="bg-warm-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-6 reveal">
+        <p class="text-xs uppercase tracking-[0.25em] text-cream/65 mb-2">Encuentro con los Jóvenes</p>
+        <h2 class="display-title text-[clamp(3.8rem,9vw,7.5rem)]">EL PAPA</h2>
+        <div class="mt-8 editorial-box p-6 sm:p-8 bg-black/15">
+          <p class="text-xs uppercase tracking-[0.25em] text-cream/65 mb-2">Vigilia en Madrid · Plaza de Lima</p>
+          <p class="display-title text-3xl sm:text-4xl text-cream">
+            «Bienvenido, Papa León.<br />Gracias, Papa León.»
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 reveal space-y-6 text-base sm:text-lg font-light leading-relaxed text-creamBody lg:pt-8">
+        <p>
+          En junio entré a formar parte del equipo que tenía que crear desde cero la <strong class="font-semibold text-cream">Vigilia del Papa con los jóvenes en Madrid</strong>. Fue un reto apasionante en el que trabajamos desde la parte creativa hasta la ejecutiva.
+        </p>
+        <p>
+          El día del evento también fui la <strong class="font-semibold text-cream">responsable de los medios de comunicación</strong> nombrada por la Archidiócesis de Madrid.
+        </p>
+        <p>
+          Además de todo el diseño de la escaleta y de lo que ahí se vivió, gestioné el contenido audiovisual.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. LUMEN (FONDO MARRÓN PIZARRA CÁLIDO #3a332e) ==================== -->
+  <section class="bg-warm-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal mb-10">
+        <h2 class="display-title text-[clamp(4.5rem,13vw,11rem)] leading-[0.84]">LUMEN</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+        <!-- Bloque visual degradado azul noche a naranja fuego (#ff6a00) -->
+        <div class="lg:col-span-5 reveal p-10 flex flex-col justify-between min-h-[340px]"
+             style="background: radial-gradient(circle at 18% 88%, #ff6a00 0%, rgba(255,106,0,0.28) 38%, transparent 65%), linear-gradient(135deg, #1b2a38 0%, #0e161d 100%);">
+          <div class="flex justify-center my-auto py-6">
+            <!-- Llama minimalista SVG -->
+            <svg class="w-28 h-28 text-cream" viewBox="0 0 100 100" fill="currentColor">
+              <path d="M52 10 C50 28, 30 38, 30 60 C30 74, 41 84, 54 84 C68 84, 76 72, 74 56 C72 42, 62 34, 62 24 C60 32, 54 36, 52 44 C48 34, 54 22, 52 10 Z" opacity="0.95"/>
+            </svg>
+          </div>
+          <div class="text-center">
+            <p class="display-title text-3xl tracking-wider text-cream">lumen</p>
+            <p class="text-[11px] uppercase tracking-[0.28em] text-cream/85 mt-1">Asamblea de Jóvenes Madrid</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal flex flex-col justify-center space-y-5 text-base sm:text-lg font-light leading-relaxed text-creamBody">
+          <p class="text-sm uppercase tracking-[0.22em] text-cream font-semibold">Sed chispa de una humanidad nueva</p>
+          <p>
+            En 2027 tendrá lugar la Asamblea Diocesana de Jóvenes. Hemos creado una nueva marca: <strong class="font-semibold text-cream uppercase">LUMEN</strong>. Con ella pretendemos mostrar el camino que nos marcó el Papa León XIV en Madrid: <em>"Sed chispa de una humanidad nueva"</em>, al igual que recordamos a los jóvenes que deben ser una <em>"luz para alumbrar a las naciones"</em>.
+          </p>
+          <p>
+            El fuego, cuando está en su punto máximo de combustión, llega al <strong class="font-semibold text-[#ff8a3d]">naranja</strong>.
+          </p>
+          <p>
+            El evento tendrá lugar en febrero en el Parque de Atracciones, pero ya hemos vivido las preasambleas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. GESTIÓN DE RRSS ==================== -->
+  <section id="rrss" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal mb-12">
+        <p class="text-xs uppercase tracking-[0.25em] text-cream/65 mb-2">03 | Redes Sociales</p>
+        <h2 class="display-title text-[clamp(3.6rem,9vw,7.5rem)]">RRSS</h2>
+      </div>
+
+      <!-- Métricas exactas con contadores animados -->
+      <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-0 border border-cream/20 mb-14">
+        <div class="p-6 sm:p-8 border-b lg:border-b-0 border-r border-cream/20">
+          <p class="display-title text-4xl sm:text-6xl text-cream">+<span class="counter" data-target="148">0</span>%</p>
+          <p class="mt-2 text-xs uppercase tracking-widest text-creamBody/75">Seguidores (último año)</p>
+        </div>
+        <div class="p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-cream/20">
+          <p class="display-title text-4xl sm:text-6xl text-cream">+<span class="counter" data-target="390">0</span>%</p>
+          <p class="mt-2 text-xs uppercase tracking-widest text-creamBody/75">En impresiones</p>
+        </div>
+        <div class="p-6 sm:p-8 border-r border-cream/20">
+          <p class="display-title text-4xl sm:text-6xl text-cream">+<span class="counter" data-target="62.35" data-decimals="2">0</span>%</p>
+          <p class="mt-2 text-xs uppercase tracking-widest text-creamBody/75">Campaña visita del Papa</p>
+        </div>
+        <div class="p-6 sm:p-8">
+          <p class="display-title text-3xl sm:text-5xl text-cream"><span class="counter" data-target="863049">0</span></p>
+          <p class="mt-2 text-xs uppercase tracking-widest text-creamBody/75">Reproducciones pico</p>
+        </div>
+      </div>
+
+      <div class="reveal grid lg:grid-cols-12 gap-10 text-base sm:text-lg font-light leading-relaxed text-creamBody">
+        <p class="lg:col-span-6">
+          Las redes sociales son una parte imprescindible de mi trabajo en la Archidiócesis. Desde que empecé en este puesto el crecimiento ha sido exponencial. En el último año ha sido de +148% en el número de seguidores y +390% en impresiones. Durante la campaña de la visita del Papa crecimos un 62,35% llegando a tener un pico de 863.049 reproducciones en una publicación.
+        </p>
+        <p class="lg:col-span-6">
+          En nuestro perfil (<strong class="font-semibold text-cream">@jovenes_madrid</strong>) hemos comprobado que lo que mejor funciona son los <strong class="font-semibold text-cream">carruseles</strong>, por eso la mayoría de contenido tiene este formato. En las redes sociales de <strong class="font-semibold text-cream uppercase">COMPUTING</strong> sobre todo publicamos en <strong class="font-semibold text-cream">LinkedIn</strong> por ser un perfil más profesional.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 11. WEB — WORDPRESS ==================== -->
+  <section id="web" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal flex items-start gap-4 mb-10">
+        <h2 class="display-title text-[clamp(4rem,10vw,8.5rem)]">WEB</h2>
+        <!-- Tres rayitas blancas dibujadas a mano (SVG) fiel al PDF -->
+        <svg class="w-14 h-14 sm:w-20 sm:h-20 text-cream shrink-0 -mt-2" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+          <line x1="16" y1="36" x2="36" y2="10" />
+          <line x1="26" y1="48" x2="60" y2="26" />
+          <line x1="30" y1="62" x2="66" y2="56" />
+        </svg>
+      </div>
+
+      <p class="reveal max-w-3xl text-base sm:text-lg font-light leading-relaxed text-creamBody mb-12">
+        <strong class="font-semibold text-cream uppercase tracking-wider">WORDPRESS:</strong> Una de mis funciones diarias, tanto en <strong class="font-semibold text-cream uppercase">COMPUTING</strong> como en <strong class="font-semibold text-cream uppercase">JÓVENES MADRID</strong> es mantener activa la web. Para ello utilizo WordPress, pero también tengo conocimientos en Joomla. Redacto contenido SEO, alimento con contenidos y mantengo el diseño web.
+      </p>
+
+      <!-- Marcos de navegador minimalistas -->
+      <div class="reveal grid md:grid-cols-2 gap-8">
+        <!-- jovenes.madrid -->
+        <div class="editorial-box bg-[#1b2631]">
+          <div class="px-4 py-2.5 border-b border-cream/20 flex items-center gap-2 text-[11px] text-cream/70">
+            <span class="w-2.5 h-2.5 border border-cream/40"></span>
+            <span class="w-2.5 h-2.5 border border-cream/40"></span>
+            <span class="ml-3 tracking-wider">jovenes.madrid</span>
+          </div>
+          <div class="p-8 min-h-[200px] flex flex-col justify-between">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-cream/65">Quiénes somos · Qué hacemos · Eventos</p>
+            <h3 class="display-title text-4xl sm:text-5xl mt-4">RUMBO A LA ASAMBLEA</h3>
+            <p class="mt-3 text-xs uppercase tracking-widest text-cream/70">WordPress · Gestión Editorial · SEO</p>
+          </div>
+        </div>
+
+        <!-- computing.es -->
+        <div class="editorial-box bg-[#1b2631]">
+          <div class="px-4 py-2.5 border-b border-cream/20 flex items-center gap-2 text-[11px] text-cream/70">
+            <span class="w-2.5 h-2.5 border border-cream/40"></span>
+            <span class="w-2.5 h-2.5 border border-cream/40"></span>
+            <span class="ml-3 tracking-wider">computing.es</span>
+          </div>
+          <div class="p-8 min-h-[200px] flex flex-col justify-between">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-cream/65">Analytics · Cloud · IA · Seguridad</p>
+            <h3 class="display-title text-4xl sm:text-5xl mt-4">COMPUTING</h3>
+            <p class="mt-3 text-xs uppercase tracking-widest text-cream/70">Business Publications Spain · Redacción Digital</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 12. CARTELERÍA ==================== -->
+  <section id="carteleria" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal flex items-start gap-4 mb-6">
+        <h2 class="display-title text-[clamp(3.6rem,9.5vw,8rem)]">CARTELERÍA</h2>
+        <!-- Tres rayitas blancas dibujadas a mano (SVG) fiel al PDF -->
+        <svg class="w-12 h-12 sm:w-20 sm:h-20 text-cream shrink-0 -mt-1" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round">
+          <line x1="16" y1="36" x2="36" y2="10" />
+          <line x1="26" y1="48" x2="60" y2="26" />
+          <line x1="30" y1="62" x2="66" y2="56" />
+        </svg>
+      </div>
+      <p class="reveal max-w-2xl text-base font-light text-creamBody mb-12">
+        Comunicamos las diferentes actividades a través de carteles que adaptamos al medio en el que se distribuye. Pulsa en cualquier cartel para verlo en grande.
+      </p>
+
+      <!-- Cuadrícula editorial limpia -->
+      <div class="reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cartel 1: Velad y Orad -->
+        <button type="button" onclick="openLightbox('VELAD Y ORAD', 'Encuentro de los jóvenes con el Cardenal · Especial Adviento', '12.12.25 | 20:30H · Catedral de la Almudena', '#f4f1ea', '#a33b82')"
+          class="text-left aspect-[3/4] bg-[#f4f1ea] text-[#1c1c1c] p-7 flex flex-col justify-between hover:opacity-90 transition-opacity">
+          <span class="text-[10px] font-bold uppercase tracking-widest">Especial Adviento · Jóvenes Madrid</span>
+          <div class="text-center">
+            <p class="display-title text-6xl text-[#a33b82] leading-[0.88]">VELAD Y<br />ORAD</p>
+            <p class="mt-3 text-xs font-bold uppercase tracking-wider">Encuentro de los jóvenes con el Cardenal</p>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-widest border-t border-[#1c1c1c]/20 pt-3">12.12.25 | 20:30H · Almudena</span>
+        </button>
+
+        <!-- Cartel 2: Afterwork con el Cardenal -->
+        <button type="button" onclick="openLightbox('AFTERWORK CON EL CARDENAL', 'Para misioneros digitales · #ASHTAG MADRID', '13 Marzo | 19:30H · c/ San Justo 2', '#2f3d48', '#f5b82e')"
+          class="text-left aspect-[3/4] bg-[#2f3d48] text-cream p-7 flex flex-col justify-between border border-cream/20 hover:opacity-90 transition-opacity">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-sky-300">#ASHTAG MADRID</span>
+          <div>
+            <p class="display-title text-5xl text-[#f5b82e] leading-[0.9]">AFTERWORK</p>
+            <p class="display-title text-4xl text-sky-300 leading-none mt-1">CON EL CARDENAL</p>
+            <p class="mt-3 text-xs uppercase tracking-widest text-cream/80">Para misioneros digitales</p>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-widest border-t border-cream/20 pt-3">13 Marzo | 19:30H · c/ San Justo 2</span>
+        </button>
+
+        <!-- Cartel 3: Ejercicios Espirituales -->
+        <button type="button" onclick="openLightbox('EJERCICIOS ESPIRITUALES', 'En el silencio, la verdad permanece', '4 al 8 de diciembre · Jóvenes Madrid', '#7e3b18', '#f5f2eb')"
+          class="text-left aspect-[3/4] bg-[#7e3b18] text-cream p-7 flex flex-col justify-between hover:opacity-90 transition-opacity">
+          <span class="text-[10px] font-bold uppercase tracking-widest">4 al 8 de diciembre</span>
+          <div>
+            <p class="display-title text-5xl leading-[0.92]">EJERCICIOS<br />ESPIRITUALES</p>
+            <p class="mt-3 text-sm font-medium">en el silencio, la verdad permanece</p>
+          </div>
+          <span class="text-[11px] italic border-t border-cream/25 pt-3">«Es en el silencio donde Dios puede hablarnos»</span>
+        </button>
+
+        <!-- Cartel 4: Javierada -->
+        <button type="button" onclick="openLightbox('JAVIERADA 2025', 'Alegres en la esperanza', '14–16 Marzo 2025 · Jóvenes Madrid', '#1c4d69', '#f2da3b')"
+          class="text-left aspect-[3/4] bg-[#1c4d69] text-cream p-7 flex flex-col justify-between hover:opacity-90 transition-opacity">
+          <span class="text-[10px] font-bold uppercase tracking-widest">14–16 Marzo 2025</span>
+          <div class="text-center">
+            <p class="display-title text-6xl text-[#f2da3b] leading-none">JAVIERADA</p>
+            <p class="mt-3 text-xs font-bold uppercase tracking-[0.26em]">Alegres en la esperanza</p>
+          </div>
+          <span class="text-[11px] font-bold uppercase tracking-widest border-t border-cream/25 pt-3">Jóvenes Madrid</span>
+        </button>
+
+        <!-- Cartel 5: Retiro Espiritual -->
+        <button type="button" onclick="openLightbox('RETIRO ESPIRITUAL', 'Ven y descánsate en Dios', '17 de octubre · 17:00 a 19:30h · Centro Juvenil Santa María de la Cabeza', '#4f3325', '#f5f2eb')"
+          class="text-left aspect-[3/4] bg-[#4f3325] text-cream p-7 flex flex-col justify-between hover:opacity-90 transition-opacity">
+          <span class="text-[10px] font-bold uppercase tracking-widest">Jóvenes Madrid</span>
+          <div>
+            <p class="display-title text-5xl leading-[0.9]">RETIRO<br />ESPIRITUAL</p>
+            <p class="mt-3 text-sm font-medium">Ven y descánsate en Dios</p>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider border-t border-cream/25 pt-3">17 de octubre · 17:00 a 19:30h</span>
+        </button>
+
+        <!-- Cartel 6: Grupo Horeb -->
+        <button type="button" onclick="openLightbox('¿PARA QUIÉN SOY YO?', 'Te acompañamos a descubrir lo que Dios sueña para ti', 'Grupo Horeb · Jóvenes Madrid', '#1e2a36', '#f5f2eb')"
+          class="text-left aspect-[3/4] bg-[#1e2a36] text-cream p-7 flex flex-col justify-between border border-cream/20 hover:opacity-90 transition-opacity">
+          <span class="text-[10px] font-bold uppercase tracking-widest">Grupo Horeb</span>
+          <div>
+            <p class="display-title text-5xl leading-[0.92]">¿PARA QUIÉN<br />SOY YO?</p>
+            <p class="mt-4 text-xs uppercase tracking-widest text-cream/80">Te acompañamos a descubrir lo que Dios sueña para ti</p>
+          </div>
+          <span class="text-[11px] uppercase tracking-widest border-t border-cream/20 pt-3">Jóvenes Madrid</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 13. MAQUETACIÓN ==================== -->
+  <section id="maquetacion" class="bg-slate-textured py-24 sm:py-32 px-6 sm:px-12 lg:px-20 border-b border-cream/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <h2 class="display-title text-[clamp(3.4rem,7vw,5.8rem)]">MAQUETACIÓN</h2>
+          <p class="text-xs uppercase tracking-[0.25em] text-cream/70 mt-3 mb-6">Para que el mensaje llegue</p>
+          <p class="text-base font-light leading-relaxed text-creamBody">
+            No solo es importante que el mensaje llegue por los canales adecuados, sino que tiene que ser lo suficientemente atractivo para que el destinatario dedique su tiempo a abrir el contenido y leerlo. Por ello, todo el material lo maquetamos para que sea <strong class="font-semibold text-cream">verdad, bello y bueno</strong>.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-3 gap-5">
+          <!-- Jubileo -->
+          <div class="bg-cream text-[#1c1c1c] p-6 flex flex-col justify-between min-h-[240px]">
+            <span class="text-[10px] font-bold uppercase tracking-widest">Jóvenes Madrid</span>
+            <div>
+              <p class="display-title text-4xl text-[#9a8632] leading-none">JUBILEO</p>
+              <p class="text-xs font-semibold mt-2">Peregrinos de Esperanza</p>
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-[#555]">Guía Oficial</span>
+          </div>
+
+          <!-- Rumbo a la Asamblea -->
+          <div class="bg-[#647d89] text-cream p-6 flex flex-col justify-between min-h-[240px]">
+            <span class="text-[10px] font-bold uppercase tracking-widest">Preasambleas</span>
+            <div>
+              <p class="display-title text-3xl leading-[0.95]">RUMBO A LA ASAMBLEA</p>
+              <p class="text-[11px] mt-2 text-cream/85">Dossier material trabajo previo</p>
+            </div>
+            <span class="text-[10px] uppercase tracking-widest">@jovenes_madrid</span>
+          </div>
+
+          <!-- Adviento -->
+          <div class="bg-[#1b2733] text-cream editorial-box p-6 flex flex-col justify-between min-h-[240px]">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-cream/70">Lumen</span>
+            <div>
+              <p class="font-serif text-xl font-bold leading-snug">¿Puede todavía el Señor disponer de mí?</p>
+              <p class="text-[11px] mt-2 text-cream/75">Prepárate para el Adviento</p>
+            </div>
+            <span class="text-[10px] uppercase tracking-widest text-cream/65">Cuaderno Editorial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 14. MUCHAS GRACIAS ==================== -->
+  <footer id="gracias" class="bg-slate-textured py-28 sm:py-36 px-6 sm:px-12 lg:px-20">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="reveal display-title text-[clamp(4rem,12vw,10.5rem)] leading-[0.86]">
+        MUCHAS<br />GRACIAS
+      </h2>
+      <div class="reveal mt-10 pt-6 border-t border-cream/25 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <p class="text-xl sm:text-3xl font-medium text-cream">Mercedes Rodríguez</p>
+        <p class="text-base sm:text-xl font-light text-creamBody/85">Periodista y Comunicadora Audiovisual</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox limpio para ver carteles en grande -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/85 backdrop-blur-sm">
+    <div id="lightboxCard" class="max-w-md w-full aspect-[3/4] p-10 flex flex-col justify-between relative border border-cream/30">
+      <button type="button" onclick="closeLightbox()" aria-label="Cerrar" class="absolute top-4 right-4 text-xs uppercase tracking-widest font-bold px-3 py-1 bg-black/30 text-cream hover:bg-black/60">
+        Cerrar ✕
+      </button>
+      <span id="lbMeta" class="text-[11px] font-bold uppercase tracking-widest opacity-85"></span>
+      <div>
+        <h3 id="lbTitle" class="display-title text-5xl sm:text-6xl leading-[0.9]"></h3>
+        <p id="lbSubtitle" class="mt-4 text-sm font-medium opacity-90"></p>
+      </div>
+      <span id="lbFooter" class="text-xs font-bold uppercase tracking-widest border-t border-current/25 pt-4"></span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Animación reveal suave al hacer scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // Contadores animados para métricas RRSS
+    const counters = document.querySelectorAll('.counter');
+    const counterObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const duration = 1500;
+        const start = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = target * eased;
+          el.textContent = decimals > 0
+            ? val.toFixed(decimals).replace('.', ',')
+            : Math.floor(val).toLocaleString('es-ES');
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // Lightbox para cartelería
+    const lightbox = document.getElementById('lightbox');
+    const lightboxCard = document.getElementById('lightboxCard');
+    function openLightbox(title, subtitle, footer, bg, textColor) {
+      document.getElementById('lbTitle').textContent = title;
+      document.getElementById('lbSubtitle').textContent = subtitle;
+      document.getElementById('lbFooter').textContent = footer;
+      document.getElementById('lbMeta').textContent = 'Cartelería · Jóvenes Madrid';
+      lightboxCard.style.backgroundColor = bg;
+      lightboxCard.style.color = textColor;
+      document.getElementById('lbTitle').style.color = textColor;
+      lightbox.classList.add('open');
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+    }
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  </script>
+</body>
+</html>
